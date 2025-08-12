@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+    <title>Todo App Django</title>
+
+    {% comment %} Daisy UI {% endcomment %}
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@5"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body>
+    {% comment %} Navbar {% endcomment %}
+    <div class="navbar bg-base-100 shadow-sm">
+      <a class="btn btn-ghost text-xl">Todo App</a>
+    </div>
+
+    {% comment %} Form & List {% endcomment %}
+    <div class="shadow-md rounded-lg w-4/5 mx-auto my-16 p-4">
+      <!-- Form -->
+      <form
+        class="flex gap-4"
+        hx-post="/add-todo/"
+        hx-target="#todos"
+        hx-swap="beforeend"
+      >
+        <input
+          type="text"
+          name="title"
+          placeholder="Type task here"
+          class="input input-lg w-full rounded-lg focus:border-gray-500 focus:outline-none"
+        />
+        <button
+          class="btn btn-lg btn-square rounded-lg btn-soft btn-primary hover:text-white"
+          type="submit"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+        </button>
+      </form>
+
+      {% comment %} List {% endcomment %}
+      <div class="overflow-x-auto rounded-box bg-base-100 mt-5">
+        <table class="table table-zebra">
+          <thead class="bg-gray-200">
+            <tr>
+              <th>#</th>
+              <th>Title</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="todos">
+            {% for todo in todos %} {% include "todo/partials/itemTodo.html" %}
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </body>
+
+  {% comment %} Script {% endcomment %}
+  <script
+    src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.6/dist/htmx.min.js"
+    integrity="sha384-Akqfrbj/HpNVo8k11SXBb6TlBWmXXlYQrCSqEWmyKJe+hDm3Z/B2WVG4smwBkRVm"
+    crossorigin="anonymous"
+  ></script>
+  <script>
+    document.body.addEventListener("htmx:configRequest", (event) => {
+      event.detail.headers["X-CSRFTOKEN"] = "{{ csrf_token }}";
+    });
+  </script>
+  <script>
+    document.body.addEventListener("htmx:afterRequest", (event) => {
+      const titleInput = document.querySelector('input[name="title"]');
+
+      if (titleInput) {
+        titleInput.value = "";
+      }
+    });
+  </script>
+</html>
