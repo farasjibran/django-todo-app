@@ -26,7 +26,7 @@ These instructions will get you a copy of the project up and running on your loc
 To run the development server, execute the following command:
 
 ```bash
-uv run python src/manage.py runserver
+uv run src/manage.py runserver
 ```
 
 The application will be available at `http://127.0.0.1:8000/`.
@@ -36,7 +36,7 @@ The application will be available at `http://127.0.0.1:8000/`.
 To apply database migrations, run the following command:
 
 ```bash
-uv run python src/manage.py migrate
+uv run src/manage.py migrate
 ```
 
 ## Dependencies
